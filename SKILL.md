@@ -1,8 +1,9 @@
 ---
 name: netease-music-download
 description: Download a single NetEase Cloud Music (网易云音乐) track plus its original / romaji / Chinese lyrics with no login and no third-party dependencies, using the verified weapi + eapi protocol. Use when the user supplies a music.163.com song link or numeric song id and wants the audio file, a .lrc, a three-line trilingual .lrc for a lyric video or karaoke PV, or song metadata (title, artist, album, duration). Do not use for albums, bulk playlists, re-uploading copyrighted music, or bypassing VIP / copyright locks.
-when_to_use: 用户给出网易云歌曲链接或 id，要下载音频或取日文/罗马音/中文歌词
-argument-hint: <song-id-or-url>
+metadata:
+  when_to_use: 用户给出网易云歌曲链接或 id，要下载音频或取日文/罗马音/中文歌词
+  argument-hint: <song-id-or-url>
 ---
 
 # NetEase Music Download
