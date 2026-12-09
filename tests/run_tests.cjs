@@ -197,10 +197,21 @@ const LIVE_SONGS = [
     expectTranslation: true,
   },
   {
-    id: '28242472',
-    label: 'Let Her Go / Passenger（英文，无罗马音属正常）',
-    title: 'Let Her Go',
-    artist: 'Passenger',
+    // 同一首歌的不同 id 可得性不同：÷ / ÷(Deluxe) 里的原版（451703096、1304875455）全档位无音源，
+    // 而 Tour Collection 这条 2639122916 能下且歌词齐全。选 id 必须逐个探，别按标题下结论。
+    id: '2639122916',
+    label: 'Shape of You / Ed Sheeran（欧美流行，原版被锁但取 Tour Collection 版）',
+    title: 'Shape of You',
+    artist: 'Ed Sheeran',
+    expectAudio: true,
+    expectRomaji: false,
+    expectTranslation: true,
+  },
+  {
+    id: '2116728806',
+    label: 'this is what winter feels like / JVKE（英文，无罗马音属正常）',
+    title: 'this is what winter feels like',
+    artist: 'JVKE',
     expectAudio: true,
     expectRomaji: false,
     expectTranslation: true,

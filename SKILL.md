@@ -76,9 +76,13 @@ left blank.
   refuses these; keep that behavior.
 - **Availability varies per song id, not per title.** Two ids of the same 千本桜 differ: `26096272`
   has no stream at any bitrate, `22677433` downloads fine. Before concluding a track is locked, try
-  another version (live / cover / other release). Major-label and Western hits are commonly locked
-  without login (measured: Cruel Summer, Faded, See You Again, Lemon, 修炼爱情) while Vocaloid and
-  indie tracks are usually open — that's entitlement, not a bug to engineer around.
+  another version (live / cover / other release) — and probe each id's *lyrics* too, they drift
+  independently. Measured on 34 Ed Sheeran "Shape of You" ids: the ÷ / ÷(Deluxe) originals
+  (`451703096`, `1304875455`) are locked at every bitrate, `2639122916` (Tour Collection) downloads
+  320 kbps with full lyrics + translation, and identically-titled ids like `507129770` return no
+  lyric rows at all. Major-label and Western hits are commonly locked without login (measured:
+  Cruel Summer, Faded, See You Again, Lemon, 修炼爱情) while Vocaloid and indie tracks are usually
+  open — that's entitlement, not a bug to engineer around.
 - **Group and label with one function.** `romalrc`/`yrc` use 3-decimal seconds (`[03:12.265]`),
   `lrc`/`tlyric` usually 2. If the merge key is `toFixed(2)` while the printed stamp rounds the total
   first, half-way values land on two different labels and a line gets mis-timed — this actually
@@ -106,7 +110,7 @@ left blank.
 ## Tests
 
 ```bash
-node tests/run_tests.cjs            # 纯函数 + 4 首真实歌曲（含下载）
+node tests/run_tests.cjs            # 纯函数 + 5 首真实歌曲（含下载）
 node tests/run_tests.cjs --offline  # 只跑纯函数，无网络
 node tests/run_tests.cjs --keep     # 保留临时输出目录以便检查
 ```
@@ -135,7 +139,7 @@ candidate's stream) rather than deleting the assertion — the assertion is what
 
 ## Verification status
 
-Last measured 2026-12-09: 57/57 green (30 offline + 27 live across 4 songs). Regenerating 快晴
+Last measured 2026-12-09: 64/64 green (30 offline + 34 live across 5 songs). Regenerating 快晴
 produces files byte-identical to the reference run used for the finished lyric video.
 Not verified: album/playlist fetching (out of scope) and the VIP path beyond a refusal — no logged-in
 credentials are used, so a locked track stays locked.
