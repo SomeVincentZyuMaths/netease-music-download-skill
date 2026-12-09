@@ -1,0 +1,12 @@
+# 下载产物（用 --out 指到项目目录，不该提交进 skill 仓库）
+music/
+lyric/
+*.mp3
+*.flac
+*.m4a
+
+# 运行残留
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db

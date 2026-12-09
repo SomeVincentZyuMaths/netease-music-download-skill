@@ -1,0 +1,24 @@
+# 让所有 Markdown 都计入 GitHub 语言统计
+# linguist 会把 docs/ 、examples/ 之类路径下的文件当作"文档"剔除，
+# 显式写 =false 可以覆盖这个启发式；linguist-detectable=true 再强制该语言出现在统计条里。
+*.md        linguist-documentation=false
+*.markdown  linguist-documentation=false
+*.mdown     linguist-documentation=false
+*.mdwn      linguist-documentation=false
+*.mkd       linguist-documentation=false
+*.mkdn      linguist-documentation=false
+*.mdtext    linguist-documentation=false
+*.mdtxt     linguist-documentation=false
+*.text      linguist-documentation=false
+
+*.md        linguist-detectable=true
+*.markdown  linguist-detectable=true
+*.mdown     linguist-detectable=true
+*.mdwn      linguist-detectable=true
+*.mkd       linguist-detectable=true
+*.mkdn      linguist-detectable=true
+*.mdtext    linguist-detectable=true
+*.mdtxt     linguist-detectable=true
+*.text      linguist-detectable=true
+
+# 注意：不要对这些行加 linguist-documentation（裸写等价于 =true），那正是把 Markdown 踢出统计的写法。
